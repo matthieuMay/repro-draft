@@ -7,6 +7,8 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Post } from './collections/Post'
+import { Guide } from './collections/Guide'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,7 +20,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Post, Guide],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -29,6 +31,13 @@ export default buildConfig({
       url: process.env.DATABASE_URL || '',
     },
   }),
+  localization: {
+    locales: ['en', 'fr'],
+    defaultLocale: 'en',
+  },
   sharp,
   plugins: [],
+  experimental: {
+    localizeStatus: true, 
+  },
 })
